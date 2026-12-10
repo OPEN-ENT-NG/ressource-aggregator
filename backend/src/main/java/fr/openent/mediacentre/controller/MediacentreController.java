@@ -5,12 +5,15 @@ import fr.openent.mediacentre.core.constants.Field;
 import fr.openent.mediacentre.helper.IModelHelper;
 import fr.openent.mediacentre.helper.TextBookHelper;
 import fr.openent.mediacentre.model.GarResource;
+import fr.openent.mediacentre.security.WorkflowActionUtils;
+import fr.openent.mediacentre.security.WorkflowActions;
 import fr.openent.mediacentre.source.GAR;
 import fr.openent.mediacentre.source.Source;
 import fr.wseduc.rs.ApiDoc;
 import fr.wseduc.rs.Get;
 import fr.wseduc.security.ActionType;
 import fr.wseduc.security.SecuredAction;
+import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import io.vertx.core.http.HttpServerRequest;
 import io.vertx.core.json.JsonArray;
@@ -154,7 +157,12 @@ public class MediacentreController extends ControllerHelper {
         }
 
         UserUtils.getAuthenticatedUserInfos(eb, request)
-            .compose(garSource::getAllUserResources)
+            // Backward compatibility: Old Javascript need an empty array to hide universalis
+            // Without the workflow right, answer as if GAR had no Universalis resource (200 + null):
+            // homepage widgets only check that the body is not empty, so a 401 would display the search.
+            .compose(user -> WorkflowActionUtils.hasRight(user, WorkflowActions.UNIVERSALIS_RIGHT.toString())
+                ? garSource.getAllUserResources(user)
+                : Future.succeededFuture(new JsonArray()))
             .onSuccess(resources -> {
                 JsonObject universalisJson = resources.stream()
                     .filter(JsonObject.class::isInstance)
@@ -205,5 +213,9 @@ public class MediacentreController extends ControllerHelper {
 
     @SecuredAction(Mediacentre.PIN_MANAGER_RIGHT)
     public void initPinManagerResourceRight() {
+    }
+
+    @SecuredAction(Mediacentre.UNIVERSALIS_RIGHT)
+    public void initUniversalisResourceRight() {
     }
 }

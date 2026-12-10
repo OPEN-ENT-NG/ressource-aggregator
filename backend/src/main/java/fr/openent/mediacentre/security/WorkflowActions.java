@@ -7,6 +7,7 @@ public enum WorkflowActions {
     SIGNET_RIGHT (Mediacentre.SIGNET_RIGHT),
     PIN_MANAGER_RIGHT (Mediacentre.PIN_MANAGER_RIGHT),
     GAR_RIGHT (Mediacentre.GAR_RIGHT),
+    UNIVERSALIS_RIGHT (Mediacentre.UNIVERSALIS_RIGHT),
     VIEW_RIGHT (Mediacentre.VIEW_RIGHT);
 
     private final String actionName;

@@ -29,6 +29,7 @@ public class Mediacentre extends BaseServer {
     public static final String SIGNET_RIGHT = "mediacentre.signets";
     public static final String PIN_MANAGER_RIGHT = "mediacentre.pins.manager";
     public static final String GAR_RIGHT = "mediacentre.gar_ressources";
+    public static final String UNIVERSALIS_RIGHT = "mediacentre.universalis";
     public static String mediacentreSchema;
     public static JsonObject mediacentreConfig;
     public static String SIGNET_SHARES_TABLE;
