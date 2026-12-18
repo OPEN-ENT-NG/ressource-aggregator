@@ -19,8 +19,24 @@ L'application **ressource-aggregator (Mediacentre v2)** devrait permettre l'acc√
 ## Configuration
 <pre>
 {
+  "name": "fr.openent~mediacentre~${mediacentreVersion}",
   "config": {
-   ...
+    "main" : "fr.openent.mediacentre.Mediacentre",
+    "port" : 8064,
+    "app-name" : "Mediacentre",
+    "app-address" : "/mediacentre",
+    "app-icon" : "${host}/mediacentre/public/img/logo-mediacentre.svg",
+    "host": "${host}",
+    "ssl" : $ssl,
+    "sql" : true,
+    "db-schema" : "mediacentre",
+    "mediacentreUpdateFrequency": ${mediacentreUpdateFrequency},
+    "auto-redeploy": false,
+    "userbook-host": "${host}",
+    "integration-mode" : "HTTP",
+    "app-registry.port" : 8012,
+    "mode" : "${mode}",
+    "entcore.port" : 8009,
     "sources": {
         "fr.openent.mediacentre.source.GAR": true,
         "fr.openent.mediacentre.source.Moodle": true,
@@ -31,13 +47,14 @@ L'application **ressource-aggregator (Mediacentre v2)** devrait permettre l'acc√
     "textbook_typology": [
         "MAN"
     ],
-    "highlightsPins": false,
     "wsPort": 3000,
+    "highlightsPins": ${mediacentreHighlightsPins},
+    "textHighlightsPins": "${mediacentreTextHighlightsPins}",
     "elasticsearch": true,
     "elasticsearchConfig" : {
         "server-uri": "${elasticServerURI}",
         "index": "${elasticIndexName}",
-        "elasticsearch-ssl": "${elasticSearchSsl}",
+        "elasticsearch-ssl": ${elasticSearchSsl},
         "username": "${elasticSearchUsername}",
         "password": "${elasticSearchPassword}"
     }
@@ -48,8 +65,9 @@ L'application **ressource-aggregator (Mediacentre v2)** devrait permettre l'acc√
 Dans votre springboard, vous devez inclure des variables d'environnement :
 
 <pre>
-highlightsPins = ${Boolean}
-whitelist-sources = ${Array}
+mediacentreUpdateFrequency = ${Integer}
+mediacentreHighlightsPins = ${Boolean}
+mediacentreTextHighlightsPins = ${String}
 elasticServerURI = ${String}
 elasticIndexName = ${String}
 elasticSearchSsl = ${Boolean}
@@ -57,8 +75,12 @@ elasticSearchUsername = ${String}
 elasticSearchPassword = ${String}
 </pre>
 
-**highlightsPins** : Pinned resources at top structures are tagged "Offert par la r√©gion"
-**whitelist-sources** : List of domains of resources who need a redirection for mobile use
+**mediacentreUpdateFrequency** : Refresh frequency passed to the view, in ms (`mediacentreUpdateFrequency`, default 60000)
+**mediacentreHighlightsPins** : Pinned resources at top structures are highlighted with a label (`highlightsPins`)
+**mediacentreTextHighlightsPins** : Text displayed on highlighted pinned resources (`textHighlightsPins`)
+
+`whitelist-sources` (list of domains of resources who need a redirection for mobile use) is set directly in the template (`[]` by default).
+
 **elasticServerURI** : URI of Elastic Search server
 **elasticIndexName** : End of the URI to point towards the right index (ex : '/mediacentre')
 **elasticSearchSsl** : Is the Elastic Search server using SSL ?
